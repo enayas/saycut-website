@@ -1,0 +1,60 @@
+Add premium Apple Final Cut Pro-style animations to my existing VoiceEdit landing page.
+What to add:
+1. Scroll-Triggered Animations (using Intersection Observer):
+
+Fade in + slide up (30px) for all major sections as they enter viewport
+Trigger when element is 20% visible
+Stagger child elements by 100-150ms (so they don't all animate at once)
+Apply to: hero section, feature cards, timeline steps, FAQ items
+
+2. Hero Section Animations (on page load):
+
+Main headline: fade in + slide up over 800ms with delay of 200ms
+Subheadline: fade in + slide up over 800ms with delay of 400ms
+CTA button: fade in + scale from 0.95 to 1.0 over 600ms with delay of 600ms
+
+3. Feature Cards:
+
+Each card: fade in + slide up + scale from 0.95 to 1.0
+Stagger: first card at 0ms, second at 150ms, third at 300ms, etc.
+Duration: 600ms with ease-out easing
+Hover effect: lift 4px (translateY(-4px)) + increase shadow
+
+4. Timeline/Steps Section:
+
+Animate connecting line: width from 0% to 100% as section comes into view
+Each numbered step: scale from 0.8 to 1.0 + fade in, staggered left to right
+Delay between steps: 200ms
+
+5. All Interactive Elements:
+
+Buttons: smooth hover scale (1.02) + subtle shadow increase + 300ms transition
+Links: underline slide-in effect on hover
+Accordion items: smooth height expansion with ease-in-out
+
+6. Smooth Scroll Behavior:
+
+Enable smooth scrolling for anchor links
+Add to CSS: html { scroll-behavior: smooth; }
+
+Technical Implementation:
+
+Use Intersection Observer API for scroll animations
+Add/remove CSS classes when elements enter viewport
+Use CSS transitions and transforms (for performance)
+Easing function: cubic-bezier(0.16, 1, 0.3, 1) for smooth deceleration
+Only use transform and opacity for animations (GPU-accelerated)
+
+Example CSS to add:
+css.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+Don't change: existing layout, content, colors, or structure. Only add animation behavior.

@@ -1,0 +1,44 @@
+Who it's for
+Voice-controlled editing for creators who value their time.
+🎙️ Podcasters & Interviewers
+Recording a 2-hour interview? Say "start cut" during rambling sections and "restart from here" after false starts. Turn hours of tedious editing into minutes.
+🎬 YouTube Creators & Educators
+Making tutorials or vlogs? Mark your edits while you record—no need to re-watch everything later hunting for mistakes. Export and move on.
+⚡ Fast-Moving Content Teams
+Daily uploads demand efficiency. Record, review once with voice commands, import to DaVinci Resolve, and publish. Stay ahead of deadlines.
+
+What VoiceEdit provides
+Control during recording — precision in post-production.
+🎤 Voice Commands During Recording
+Say "start cut", "restart from here", or "fastforward 2x" while you record. The app listens and logs every edit instruction with precise timestamps.
+📊 Visual Timeline Review
+See all your voice commands on an interactive timeline. Delete mistakes, adjust timings, and verify edits before exporting—all in under a minute.
+📁 DaVinci Resolve Integration
+Export an EDL file that works seamlessly with DaVinci Resolve (free). Import your original recording + EDL, and all cuts and speed changes are automatically applied.
+🔔 Smart Command Detection
+Automatic micro-cuts remove the voice commands themselves from your final edit. You'll never hear "start cut" in your exported video.
+
+How it works
+A simple, hands-free process.
+1️⃣ Record with voice commands
+Hit record and create content. When you need an edit, just say it out loud: "start cut", "end cut", "restart from here", "fastforward 2x".
+2️⃣ Review your edits
+See all detected commands on a visual timeline. Delete false positives, adjust cut points, and preview what the final edit will look like.
+3️⃣ Export EDL file
+Download the EDL file in seconds. This contains all your editing instructions in a format DaVinci Resolve understands.
+4️⃣ Import to DaVinci Resolve
+Open DaVinci Resolve (free), import your original recording + EDL file. All cuts, speed changes, and markers are automatically applied. Finish and publish.
+
+Frequently asked questions
+Does VoiceEdit actually edit my video?
+VoiceEdit generates an EDL instruction file that DaVinci Resolve (free editing software) uses to automatically apply all your edits. You still need DaVinci Resolve for the final export, but all the tedious cutting work is done for you.
+What voice commands does it recognize?
+"Start cut" / "End cut", "Restart from here", "This is the ending", "Start fastforward 2x/3x/4x" / "End fastforward", "Start slowmo" / "End slowmo", "Mark this", "Lower/boost/mute volume here", and more.
+Will I hear my voice commands in the final video?
+No! VoiceEdit automatically creates micro-cuts to remove each spoken command from the recording. You can review and adjust these in the timeline before exporting.
+Is DaVinci Resolve really free?
+Yes, DaVinci Resolve has a completely free version with professional-grade features. It's used in Hollywood productions and supports EDL import.
+How long does the process take?
+For a 1-minute recording: ~30 seconds to review edits, ~10 seconds to export EDL, ~1 minute to import and render in DaVinci Resolve. Total: under 2 minutes vs. 10-20 minutes of manual editing.
+What if it detects a command by mistake?
+The review timeline shows all detected commands. Simply click any false positive to delete it before exporting your EDL.

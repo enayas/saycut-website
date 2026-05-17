@@ -1,0 +1,94 @@
+REPLIT PROMPT:
+Build a voice-controlled recording app for video/audio editing preprocessing:
+Recording Phase:
+
+Click "Start Recording" - begins recording video/audio using MediaRecorder API
+While recording, Web Speech API runs continuously in the background listening for specific command phrases
+When a command is detected, show visual/audio feedback (flash screen + beep) and log the timestamp
+Display a live list of detected commands during recording
+"Stop Recording" button ends the session
+
+Voice commands to detect during recording:
+Cutting:
+
+"restart from here" - cuts everything before this point
+"this is the ending" - cuts everything after this point
+"start cut" / "end cut" - marks section to remove
+
+Speed adjustments:
+
+"start fastforward 2x" / "end fastforward 2x" (also 3x, 4x)
+"start slowmo" / "end slowmo" (0.5x speed)
+
+Audio adjustments:
+
+"lower volume here" / "boost volume here" / "mute here"
+"remove background noise" - flags for cleanup
+
+Markers & notes:
+
+"mark this" - drops marker
+"note" [captures next 5 seconds or until next command] "end note" - adds text note at timestamp
+
+Example: "note this section needs better lighting end note"
+If user doesn't say "end note", automatically end after 5 seconds of speech
+
+
+
+CRITICAL: Command Removal
+
+Each voice command takes approximately 1-2 seconds to say
+Automatically add micro-cuts around each detected command to remove the command itself from the recording
+For "start X" / "end X" pairs: cut the ~1-2 seconds where the command was spoken
+For instant commands ("mark this", "note"): cut ~1-2 seconds around the timestamp
+User should be able to adjust these micro-cut durations in the review phase (default: 1.5 seconds before/after command)
+These command cuts should be clearly marked in the timeline (different color, e.g., orange) so users can adjust if needed
+
+Review Phase (after recording stops):
+
+Show recorded video with playback controls and timeline scrubber
+Display all detected commands as visual markers on the timeline:
+
+Cuts = red
+Speed changes = blue
+Markers = yellow
+Audio adjustments = green
+Command removal micro-cuts = orange (so user can verify commands are being cut out)
+
+
+Allow users to click on any command to delete/edit it or adjust the micro-cut duration
+Show a preview of what the final edit will look like based on commands
+Visual timeline should clearly show cut sections, speed zones, markers, AND the command removal cuts
+
+Export:
+
+"Export EDL" button generates DaVinci Resolve-compatible EDL file
+The EDL must include:
+
+All user-requested edits (cuts, speed changes, etc.)
+Micro-cuts to remove the spoken commands themselves
+Markers and notes
+
+
+Include instructions: "Import this EDL + your original recording into DaVinci Resolve"
+Optional: also support Premiere Pro XML, Final Cut Pro XML
+
+Technical requirements:
+
+React for UI
+MediaRecorder API for recording
+Web Speech API for real-time command detection (use continuous recognition mode)
+Make commands case-insensitive and handle slight variations
+Visual confirmation when command is detected (prevent false positives from confusing users)
+Estimate command duration (start timestamp of command to end timestamp, usually 1-2 seconds) and create micro-cut
+Tailwind for clean, simple UI
+Store recording + command data in browser memory (download both files at end)
+
+UX priorities:
+
+Clear visual feedback during recording so user knows commands were detected
+Easy-to-use review interface to fix mistakes
+Show orange micro-cuts on timeline so users can verify commands will be removed
+Simple export process with clear instructions for DaVinci Resolve
+
+Make it beginner-friendly and optimized for content creators/podcasters who want to edit while they record.
